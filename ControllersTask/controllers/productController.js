@@ -6,7 +6,7 @@ import {
 
 export const getAllProducts = (req, res) => {
   const result = getAllProductsService();
-  res.send(result);
+  res.sendFile(result);
 };
 
 export const addProduct = (req, res) => {
