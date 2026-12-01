@@ -1,13 +1,21 @@
+import {
+  getAllProductsService,
+  getProductByIdService,
+  addProductService,
+} from '../services/productService.js';
+
 export const getAllProducts = (req, res) => {
-  res.send('Fetching all products');
+  const result = getAllProductsService();
+  res.send(result);
 };
 
 export const addProduct = (req, res) => {
-  res.send('Adding a new product');
+  const result = addProductService();
+  res.send(result);
 };
 
 export const getProductById = (req, res) => {
   const id = req.params.id;
-
-  res.send(`Fetching product with ID: ${id}`);
+  const result = getProductByIdService(id);
+  res.send(result);
 };
