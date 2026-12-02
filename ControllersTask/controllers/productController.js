@@ -10,8 +10,9 @@ export const getAllProducts = (req, res) => {
 };
 
 export const addProduct = (req, res) => {
-  const result = addProductService();
-  res.send(result);
+  const data = req.body;
+  const result = addProductService(data);
+  res.json({ value: data.productName });
 };
 
 export const getProductById = (req, res) => {
