@@ -23,7 +23,6 @@ connection.connect((err) => {
     name VARCHAR(20),
     email VARCHAR(20)
   )`;
-
   connection.execute(creationQuery, (err) => {
     if (err) {
       console.log(err);
@@ -31,6 +30,65 @@ connection.connect((err) => {
       return;
     }
     console.log('Table is created');
+  });
+
+  const createUserTable = `create table Users(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(20),
+    email VARCHAR(20)
+  )`;
+  connection.execute(createUserTable, (err) => {
+    if (err) {
+      console.log(err);
+      connection.end();
+      return;
+    }
+    console.log('User table is created');
+  });
+
+  const createBusesTable = `create table Users(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    busNumber VARCHAR(20) NOT NULL,
+    totalSeats INT,
+    availableSeats INT,
+  )`;
+
+  connection.execute(createBusesTable, (err) => {
+    if (err) {
+      console.log(err);
+      connection.end();
+      return;
+    }
+    console.log('Bus table is created');
+  });
+
+  const createBookingTable = `create table Users(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    seatNumber VARCHAR(10),
+  )`;
+
+  connection.execute(createBookingTable, (err) => {
+    if (err) {
+      console.log(err);
+      connection.end();
+      return;
+    }
+    console.log('Booking table is created');
+  });
+
+  const createPaymentTable = `create table Users(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    amountPaid INT,
+    paymentStatus VARCHAR(20)
+  )`;
+
+  connection.execute(createPaymentTable, (err) => {
+    if (err) {
+      console.log(err);
+      connection.end();
+      return;
+    }
+    console.log('Payment table is created');
   });
 });
 
