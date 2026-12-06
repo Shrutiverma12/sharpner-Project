@@ -2,17 +2,21 @@ import db from '../utils/db-connection.js';
 
 export const addBus = (req, res) => {
   const { busNumber, totalSeats, availableSeats } = req.body;
-  const addBusQuery = `INSERT INTO Buses VALUES(?,?,?)`;
-  db.execute(addBusQuery, [busNumber, totalSeats, availableSeats], (err) => {
-    if (err) {
-      console.log(err.message);
-      res.status(500).send(err.message);
-      db.end();
-      return;
-    }
-    console.log('Values has been inserted');
-  });
-  res.status(200).send(`Bus with ${busNumber} added successfully`);
+  const addBusQuery = `INSERT INTO Buses(busNumber, totalSeats, availableSeats) VALUES(?,?,?)`;
+  db.execute(
+    addBusQuery,
+    [busNumber, totalSeats, availableSeats],
+    (err, result) => {
+      if (err) {
+        console.log(err.message);
+        res.status(500).send(err.message);
+        db.end();
+        return;
+      }
+      console.log('Values has been inserted');
+      res.status(200).send(`Bus with ${busNumber} added successfully`);
+    },
+  );
 };
 
 export const availableSeat = (req, res) => {

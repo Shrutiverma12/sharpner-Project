@@ -1,3 +1,4 @@
+import db from '../utils/db-connection.js';
 export const addUser = (req, res) => {
   const { name, email } = req.body;
   const insertQuery = `
