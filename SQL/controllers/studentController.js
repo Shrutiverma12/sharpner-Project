@@ -1,5 +1,34 @@
 import db from '../utils/db-connection.js';
 
+export const getStudents = (req, res) => {
+  const getQuery = `SELECT * FROM students`;
+  db.execute(getQuery, (err, result) => {
+    if (err) {
+      console.log(err.message);
+      return res.status(500).send(err.message);
+    }
+    return res.status(200).send({
+      message: 'Student fetched successfully',
+      students: result,
+    });
+  });
+};
+
+export const getStudentById = (req, res) => {
+  const { id } = req.params;
+  const getByIdQuery = `SELECT * FROM students Where id = ?`;
+  db.execute(getByIdQuery, [id], (err, result) => {
+    if (err) {
+      console.log(err.message);
+      return res.status(500).send(err.message);
+    }
+    return res.status(200).send({
+      message: 'Student fetched successfully',
+      student: result,
+    });
+  });
+};
+
 export const addEntries = (req, res) => {
   const { email, name } = req.body;
   const insertQuery = `INSERT INTO students(email,name) VALUE(?,?)`;
