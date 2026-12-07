@@ -2,6 +2,8 @@ import express from 'express';
 import studentRoutes from './routers/studentsRoutes.js';
 import busRoutes from './routers/busRoutes.js';
 import userRoutes from './routers/userRoutes.js';
+import db from './utils/db-connection.js';
+import StudentsModel from './models/students.js';
 
 const app = express();
 
@@ -15,6 +17,12 @@ app.use('/students', studentRoutes);
 app.use('/buses', busRoutes);
 app.use('/user', userRoutes);
 
-app.listen(3000, () => {
-  console.log('Sever is running on port', 3000);
-});
+db.sync()
+  .then(() => {
+    app.listen(3000, () => {
+      console.log('Sever is running on port', 3000);
+    });
+  })
+  .catch((err) => {
+    console.log(err);
+  });

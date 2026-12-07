@@ -1,4 +1,5 @@
 import db from '../utils/db-connection.js';
+import Students from '../models/students.js';
 
 export const getStudents = (req, res) => {
   const getQuery = `SELECT * FROM students`;
@@ -29,52 +30,49 @@ export const getStudentById = (req, res) => {
   });
 };
 
-export const addEntries = (req, res) => {
-  const { email, name } = req.body;
-  const insertQuery = `INSERT INTO students(email,name) VALUE(?,?)`;
-  db.execute(insertQuery, [email, name], (err) => {
-    if (err) {
-      console.log(err.message);
-      res.status(500).send(err.message);
-      db.end();
-      return;
-    }
-    console.log('Value has been inserted');
-  });
-  res.status(200).send(`student with name ${name} successfully added`);
+export const addEntries = async (req, res) => {
+  try {
+    const { email, name } = req.body;
+    const student = await Students.create({
+      email: email,
+      name: name,
+    });
+    return res.status(201).send(`User with name ${name} is created`);
+  } catch (error) {
+    return res.status(500).send(`Unable to add data`);
+  }
 };
 
-export const updateEntries = (req, res) => {
-  const { id } = req.params;
-  const { name } = req.body;
-  const updateQuery = `UPDATE students SET name =? WHERE id=?`;
-  db.execute(updateQuery, [name, id], (err, result) => {
-    if (err) {
-      console.log(err.message);
-      res.status(500).send(err.message);
-      db.end();
-      return;
+export const updateEntries = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name } = req.body;
+    const student = await Students.findByPk(id);
+    if (!student) {
+      return res.status(404).send(`User is not found`);
     }
-    if (result.affectRows === 0) {
-      res.status(404).send('Student not found');
-      return;
-    }
-    res.status(200).send(`User has been updated`);
-  });
+    student.name = name;
+    await student.save();
+    return res.status(200).send(`User has been updated`);
+  } catch (error) {
+    return res.status(500).send(`Unable to update data`);
+  }
 };
 
-export const deleteEntry = (req, res) => {
-  const { id } = req.params;
-  const deleteQuery = `DELETE FROM students WHERE id = ?`;
-  db.execute(deleteQuery, [id], (err, result) => {
-    if (err) {
-      console.log(err.message);
-      res.status(500).send(err.message);
+export const deleteEntry = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const student = await Students.destroy({
+      where: {
+        id: id,
+      },
+    });
+    if (!student) {
+      return res.status(404).send(`User is not found`);
     }
-    if (result.affectedRows === 0) {
-      res.status(404).send('Student not found');
-      return;
-    }
-    res.status(200).send(`Student with ${id} is deleted successfully`);
-  });
+    return res.status(200).send(`User is deleted`);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).send(`Unable to delete data`);
+  }
 };
