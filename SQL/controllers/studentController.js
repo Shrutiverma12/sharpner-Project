@@ -1,5 +1,6 @@
 import db from '../utils/db-connection.js';
 import Students from '../models/students.js';
+import IdentityCard from '../models/identityCard.js';
 
 export const getStudents = (req, res) => {
   const getQuery = `SELECT * FROM students`;
@@ -15,19 +16,29 @@ export const getStudents = (req, res) => {
   });
 };
 
-export const getStudentById = (req, res) => {
-  const { id } = req.params;
-  const getByIdQuery = `SELECT * FROM students Where id = ?`;
-  db.execute(getByIdQuery, [id], (err, result) => {
-    if (err) {
-      console.log(err.message);
-      return res.status(500).send(err.message);
+export const getStudentById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const student = await Students.findByPk(id);
+
+    if (!student) {
+      return res.status(404).json({
+        message: 'Student not found',
+      });
     }
-    return res.status(200).send({
+
+    return res.status(200).json({
       message: 'Student fetched successfully',
-      student: result,
+      student,
     });
-  });
+  } catch (error) {
+    console.log(error.message);
+
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
 };
 
 export const addEntries = async (req, res) => {
@@ -39,6 +50,20 @@ export const addEntries = async (req, res) => {
     });
     return res.status(201).send(`User with name ${name} is created`);
   } catch (error) {
+    return res.status(500).send(`Unable to add data`);
+  }
+};
+
+export const addingValuesToStudentAndIdentityTable = async (req, res) => {
+  try {
+    const student = await Students.create(req.body.student);
+    const idCard = await IdentityCard.create({
+      ...req.body.IdentityCard,
+      StudentId: student.id,
+    });
+    return res.status(201).json({ student, idCard });
+  } catch (error) {
+    console.log(error.message);
     return res.status(500).send(`Unable to add data`);
   }
 };

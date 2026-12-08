@@ -3,7 +3,8 @@ import studentRoutes from './routers/studentsRoutes.js';
 import busRoutes from './routers/busRoutes.js';
 import userRoutes from './routers/userRoutes.js';
 import db from './utils/db-connection.js';
-import StudentsModel from './models/students.js';
+
+import './models/index.js';
 
 const app = express();
 

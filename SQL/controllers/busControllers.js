@@ -25,7 +25,6 @@ export const availableSeat = async (req, res) => {
         },
       },
     });
-    console.log(buses);
 
     if (!buses) {
       return res

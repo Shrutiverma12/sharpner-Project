@@ -7,8 +7,6 @@ const sequelize = new Sequelize('testDB', 'root', 'Shruti123@', {
 
 (async () => {
   try {
-    await sequelize.authenticate();
-    await sequelize.sync({ alter: true });
     console.log('Connection to the Database has been created');
   } catch (error) {
     console.log(error);
