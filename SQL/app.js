@@ -3,6 +3,7 @@ import studentRoutes from './routers/studentsRoutes.js';
 import busRoutes from './routers/busRoutes.js';
 import userRoutes from './routers/userRoutes.js';
 import bookingRoutes from './routers/bookingRoutes.js';
+import courseRoutes from './routers/courseRoutes.js';
 import db from './utils/db-connection.js';
 
 import './models/index.js';
@@ -19,6 +20,7 @@ app.use('/students', studentRoutes);
 app.use('/buses', busRoutes);
 app.use('/user', userRoutes);
 app.use('/booking', bookingRoutes);
+app.use('/courses', courseRoutes);
 
 db.sync()
   .then(() => {
