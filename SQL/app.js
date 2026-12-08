@@ -2,6 +2,7 @@ import express from 'express';
 import studentRoutes from './routers/studentsRoutes.js';
 import busRoutes from './routers/busRoutes.js';
 import userRoutes from './routers/userRoutes.js';
+import bookingRoutes from './routers/bookingRoutes.js';
 import db from './utils/db-connection.js';
 
 import './models/index.js';
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 app.use('/students', studentRoutes);
 app.use('/buses', busRoutes);
 app.use('/user', userRoutes);
+app.use('/booking', bookingRoutes);
 
 db.sync()
   .then(() => {
