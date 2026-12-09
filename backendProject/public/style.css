@@ -1,0 +1,184 @@
+/* GLOBAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f9;
+  color: #252525;
+  padding: 30px 16px;
+}
+
+h1 {
+  text-align: center;
+  color: #5b4bdb;
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* POST CREATION SECTION */
+#postForm {
+  max-width: 600px;
+  margin: 0 auto 35px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+#createPostHeading {
+  text-align: center;
+}
+
+#allPostsHeading {
+  text-align: center;
+}
+#postForm label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+#postForm input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+#postForm input:focus {
+  border-color: #5b4bdb;
+}
+
+/* BUTTONS */
+button {
+  background: #5b4bdb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #4535bd;
+}
+
+/* POSTS SECTION */
+#postsContainer {
+  max-width: 600px;
+  margin: auto;
+}
+
+#postsContainer > div {
+  background: white;
+  margin-bottom: 25px;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* POST IMAGE */
+#postsContainer img {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+
+/* DESCRIPTION */
+#postsContainer h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: #333;
+}
+
+/* COMMENTS */
+#postsContainer h4 {
+  margin-bottom: 12px;
+  color: #5b4bdb;
+}
+
+#postsContainer > div > div {
+  margin-bottom: 15px;
+}
+
+#postsContainer p {
+  background: #f4f4fa;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+/* COMMENT FORM */
+#postsContainer form {
+  display: flex;
+  gap: 10px;
+}
+
+#postsContainer form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+#postsContainer form input:focus {
+  border-color: #5b4bdb;
+}
+
+#postsContainer form button {
+  white-space: nowrap;
+}
+
+/* DIVIDER */
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  #postForm {
+    padding: 18px;
+  }
+
+  #postsContainer > div {
+    padding: 13px;
+  }
+
+  #postsContainer form {
+    flex-direction: column;
+  }
+
+  #postsContainer form button {
+    width: 100%;
+  }
+}
